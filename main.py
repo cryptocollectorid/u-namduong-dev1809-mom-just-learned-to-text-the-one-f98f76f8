@@ -33,6 +33,10 @@ def validate(line: str) -> None:
         raise ValueError("entry must not be empty")
     if "\n" in line or "\r" in line:
         raise ValueError("entry must be exactly one line")
+    if line != line.strip():
+        # Padding would waste characters from the 120-char budget and
+        # could make the written file differ from the intended line.
+        raise ValueError("entry must not have leading/trailing whitespace")
     if len(line) > MAX_CHARS:
         raise ValueError(
             f"entry is {len(line)} characters; limit is {MAX_CHARS}"
